@@ -1,0 +1,6 @@
+{
+  "name": "Sổ tay QA may mặc",
+  "description": "Sổ tay quản lý chất lượng ngành may mặc: ghi nhanh lỗi theo Critical/Major/Minor, khoanh đỏ ảnh lỗi, bảng AQL Melon Fashion Group, lịch kiểm final 5 bước, theo dõi mẫu PP/Top và xuất báo cáo Zalo/CAPA/Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

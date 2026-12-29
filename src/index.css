@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --tape-bg: #f6d354;
+    --tape-bg-active: #ecc022;
+    --tape-ink: #3f3000;
+    --tape-tick: rgba(63, 48, 0, 0.32);
+    --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    color-scheme: light;
+  }
+
+  .dark {
+    --tape-bg: #c9a628;
+    --tape-bg-active: #e0bd38;
+    --tape-ink: #1a1400;
+    --tape-tick: rgba(26, 20, 0, 0.38);
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Ensure native inputs respect dark mode cleanly */
+  input[type="date"],
+  input[type="month"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea {
+    color-scheme: inherit;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 14-day measuring tape ruler ticks */
+.tape-bar {
+  background-color: var(--tape-bg);
+  color: var(--tape-ink);
+}
+
+.tape-cell {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--tape-tick) 0 1px,
+    transparent 1px 10px
+  );
+  background-size: 100% 8px;
+  background-repeat: no-repeat;
+  background-position: top left;
+}
+
+.tape-cell-active {
+  background-color: var(--tape-bg-active);
+  box-shadow: inset 0 -3px 0 var(--tape-ink);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Print styles for CAPA 1-page report */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
